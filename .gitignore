@@ -1,0 +1,13 @@
+# local config & secrets
+config/paths.json
+config/tools.json
+config/credentials.md
+
+# case data & samples
+cases/
+*.zip
+
+# python
+__pycache__/
+*.pyc
+*.pyo

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Linux / ESXi DFIR Analyzer"
+  short_description: "Route Linux and ESXi evidence for traceable DFIR analysis."
+  default_prompt: "Use $linux-dfir-analyzer to route each evidence source to the Linux or ESXi playbook, separate unknown sources, and produce a Chinese evidence-backed report with explicit gaps."

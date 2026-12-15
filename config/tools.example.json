@@ -1,0 +1,8 @@
+{
+  "disassembler": "ghidra",
+  "debugger": "x64dbg",
+  "sandbox": "local-vm",
+  "intel": "none",
+  "report_format": "docx",
+  "sample_egress": false
+}

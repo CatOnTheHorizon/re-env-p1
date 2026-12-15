@@ -1,0 +1,4 @@
+interface:
+  display_name: "Sample Engine Report"
+  short_description: "Generate malware sample VT and engine detection reports."
+  default_prompt: "Use $sample-engine-report to process E:\\virus\\case\\202607\\SR-193709."

@@ -1,0 +1,319 @@
+{
+  "summary": {
+    "hostname": "localhost.localdomain",
+    "ip_address": "10.6.35.28",
+    "os_version": "CentOS Linux release 7.9.2009 (Core)",
+    "kernel_version": "3.10.0-1160.el7.x86_64",
+    "collection_time": "2026.03.01.03.17.37",
+    "analysis_time": "2026-03-02T17:00:00+08:00",
+    "risk_level": "high",
+    "total_findings": 5,
+    "findings_by_severity": {
+      "critical": 0,
+      "high": 3,
+      "medium": 2,
+      "low": 0,
+      "info": 0
+    }
+  },
+  "executive_summary": "该主机存在高风险的端口转发行为，检测到大量 socat 进程将本地 8080 端口转发到外部 IP 108.165.147.57。同时存在可疑的 SYN_SENT 状态连接和多个活跃的 SSH 会话。建议立即调查端口转发的目的和合法性。",
+  "modules": {
+    "process": {
+      "status": "analyzed",
+      "stats": {
+        "total_processes": 239,
+        "users_with_processes": ["root", "mysql", "dbus", "polkitd", "chrony"],
+        "suspicious_count": 2
+      },
+      "findings": [
+        {
+          "id": "PROC-001",
+          "type": "port_forwarding",
+          "severity": "high",
+          "confidence": 9,
+          "title": "检测到大量 socat 端口转发进程",
+          "description": "发现 34 个 socat 进程正在执行端口转发操作，将本地 8080 端口转发到外部 IP 108.165.147.57:8080。这种行为通常用于内网穿透或建立代理通道，需要确认是否有合法业务需求。",
+          "evidence": {
+            "command": "socat TCP-LISTEN:8080,reuseaddr,fork TCP:108.165.147.57:8080",
+            "user": "root",
+            "count": 34,
+            "sample_pids": ["72300", "72550", "72552", "72553", "72554"]
+          },
+          "context": "端口转发本身可能是合法的网络配置，但大量进程转发到同一外部 IP 需要进一步调查。该 IP 地址不属于内网范围。",
+          "mitre_attack": ["T1090", "TA0011"],
+          "recommendation": "1. 确认 108.165.147.57 的归属和用途\n2. 检查是否有授权文档\n3. 如无合法用途，立即终止这些进程"
+        },
+        {
+          "id": "PROC-002",
+          "type": "suspicious_session",
+          "severity": "medium",
+          "confidence": 6,
+          "title": "检测到多个 Screen 会话",
+          "description": "发现 3 个活跃的 screen 会话，部分会话中执行了可疑命令（如 socat 端口转发、SSH 远程连接）。",
+          "evidence": {
+            "sessions": [
+              {"name": "pts-0.localhost", "pid": "72281", "command": "socat port forwarding"},
+              {"name": "test", "pid": "90461", "command": "ssh root@10.6.36.3"},
+              {"name": "test2", "pid": "90913", "command": "bash idle"}
+            ]
+          },
+          "context": "Screen 会话本身是正常的终端管理工具，但需确认操作者身份和操作目的。",
+          "mitre_attack": ["T1053.003"],
+          "recommendation": "审计 screen 会话的操作历史，确认操作者身份"
+        }
+      ]
+    },
+    "network": {
+      "status": "analyzed",
+      "stats": {
+        "total_connections": 82,
+        "established_count": 68,
+        "listen_count": 4,
+        "external_connections": 42,
+        "suspicious_count": 2
+      },
+      "network_info": {
+        "hostname": "localhost.localdomain",
+        "interfaces": [
+          {
+            "name": "ens192",
+            "ip": "10.6.35.28",
+            "mac": "00:50:56:88:08:dc"
+          }
+        ]
+      },
+      "findings": [
+        {
+          "id": "NET-001",
+          "type": "suspicious_connection",
+          "severity": "high",
+          "confidence": 8,
+          "title": "存在大量到外部 IP 的 ESTABLISHED 连接",
+          "description": "检测到大量到 108.165.147.57:8080 的已建立连接，这是 socat 端口转发的目标地址。该 IP 位于公网，需要确认通信的合法性。",
+          "evidence": {
+            "protocol": "tcp",
+            "local_address": "10.6.35.28:37852-37900",
+            "foreign_address": "108.165.147.57:8080",
+            "state": "ESTABLISHED",
+            "program": "socat"
+          },
+          "geolocation": {
+            "country": "Unknown",
+            "is_internal": false
+          },
+          "mitre_attack": ["T1071", "TA0011"],
+          "recommendation": "检查与 108.165.147.57 的通信内容和目的"
+        },
+        {
+          "id": "NET-002",
+          "type": "suspicious_connection",
+          "severity": "high",
+          "confidence": 7,
+          "title": "检测到 SYN_SENT 状态的异常连接",
+          "description": "发现处于 SYN_SENT 状态的连接到 146.70.79.17:443，表明尝试建立 HTTPS 连接但未收到响应（可能被防火墙阻断）。同时检测到无进程关联的连接，可能是恶意软件痕迹。",
+          "evidence": {
+            "protocol": "tcp",
+            "local_address": "10.6.35.28:50502",
+            "foreign_address": "146.70.79.17:443",
+            "state": "SYN_SENT",
+            "program": "-"
+          },
+          "geolocation": {
+            "country": "Unknown",
+            "is_internal": false
+          },
+          "mitre_attack": ["T1071", "TA0011"],
+          "recommendation": "1. 检查防火墙日志确认连接尝试\n2. 调查 146.70.79.17 的威胁情报\n3. 检查是否有隐藏进程"
+        }
+      ]
+    },
+    "autorun": {
+      "status": "analyzed",
+      "stats": {
+        "crontab_entries": 0,
+        "cron_d_files": 1,
+        "cron_hourly_files": 1,
+        "cron_daily_files": 2,
+        "init_d_services": 4,
+        "suspicious_count": 0
+      },
+      "findings": []
+    },
+    "system": {
+      "status": "analyzed",
+      "stats": {
+        "total_users": 23,
+        "total_groups": 48,
+        "sudo_users": 0,
+        "logged_in_users": 5,
+        "kernel_modules": 68,
+        "suspicious_count": 1
+      },
+      "system_info": {
+        "hostname": "localhost.localdomain",
+        "os": "CentOS Linux 7.9.2009",
+        "kernel": "3.10.0-1160.el7.x86_64",
+        "arch": "x86_64"
+      },
+      "findings": [
+        {
+          "id": "SYS-001",
+          "type": "suspicious_login",
+          "severity": "medium",
+          "confidence": 6,
+          "title": "检测到多个活跃的 SSH 登录会话",
+          "description": "当前有 5 个活跃的 SSH 会话，来自 2 个不同的 IP 地址（10.6.120.121 和 10.6.120.196）。需要确认这些登录是否为授权操作。",
+          "evidence": {
+            "sessions": [
+              {"user": "root", "tty": "pts/0", "from": "10.6.120.121", "time": "2026-03-01 17:00"},
+              {"user": "root", "tty": "pts/2", "from": "10.6.120.121", "time": "2026-03-01 17:23"},
+              {"user": "root", "tty": "pts/5", "from": "10.6.120.121", "time": "2026-03-01 17:28"},
+              {"user": "root", "tty": "pts/6", "from": "10.6.120.196", "time": "2026-03-01 17:35"}
+            ]
+          },
+          "context": "内网 IP 登录，可能是正常管理操作，但需确认操作者身份。",
+          "mitre_attack": ["T1021.004", "TA0008"],
+          "recommendation": "审计 SSH 登录日志，确认所有会话的操作内容"
+        }
+      ]
+    },
+    "filescan": {
+      "status": "analyzed",
+      "stats": {
+        "quarantined_files": 0,
+        "scan_completed": true,
+        "repairs_made": 0
+      },
+      "scanner_info": {
+        "rescue_disk_version": "3.00",
+        "vsapi_version": "9.895.1017",
+        "pattern_version": "2079360"
+      },
+      "findings": []
+    },
+    "enum": {
+      "status": "analyzed",
+      "stats": {
+        "files_enumerated": 68,
+        "rpm_verified_packages": 2,
+        "rpm_failed_packages": 0,
+        "suspicious_count": 0
+      },
+      "findings": []
+    }
+  },
+  "correlations": [
+    {
+      "type": "process_network",
+      "description": "PROC-001 中的 socat 进程与 NET-001 中的网络连接直接相关。socat 进程监听本地 8080 端口并转发到 108.165.147.57:8080，产生了大量 ESTABLISHED 连接。",
+      "related_findings": ["PROC-001", "NET-001"]
+    },
+    {
+      "type": "autorun_process",
+      "description": "PROC-002 中的 screen 会话与 socat 端口转发进程相关。socat 命令在 screen 会话 pts-0.localhost 中执行。",
+      "related_findings": ["PROC-001", "PROC-002"]
+    }
+  ],
+  "attack_timeline": [
+    {
+      "time": "2023-07-05 21:23",
+      "event": "系统启动",
+      "finding_id": null
+    },
+    {
+      "time": "2026-03-01 03:15",
+      "event": "创建 screen 会话，开始 socat 端口转发",
+      "finding_id": "PROC-001"
+    },
+    {
+      "time": "2026-03-01 09:26",
+      "event": "创建新 screen 会话，执行 SSH 远程连接",
+      "finding_id": "PROC-002"
+    },
+    {
+      "time": "2026-03-01 17:00+",
+      "event": "多个 SSH 登录会话建立",
+      "finding_id": "SYS-001"
+    }
+  ],
+  "mitre_attack_mapping": [
+    {
+      "tactic": "Command and Control",
+      "tactic_id": "TA0011",
+      "technique_id": "T1071",
+      "technique_name": "Application Layer Protocol",
+      "findings": ["NET-001", "NET-002"]
+    },
+    {
+      "tactic": "Command and Control",
+      "tactic_id": "TA0011",
+      "technique_id": "T1090",
+      "technique_name": "Proxy",
+      "findings": ["PROC-001"]
+    },
+    {
+      "tactic": "Lateral Movement",
+      "tactic_id": "TA0008",
+      "technique_id": "T1021.004",
+      "technique_name": "SSH Remote Services",
+      "findings": ["SYS-001"]
+    },
+    {
+      "tactic": "Persistence",
+      "tactic_id": "TA0003",
+      "technique_id": "T1053.003",
+      "technique_name": "Scheduled Task/Job: Cron",
+      "findings": ["PROC-002"]
+    }
+  ],
+  "recommendations": [
+    {
+      "priority": "immediate",
+      "action": "调查 108.165.147.57:8080 的端口转发目的",
+      "rationale": "大量端口转发进程存在高风险，可能是数据渗出或后门通道",
+      "related_findings": ["PROC-001", "NET-001"]
+    },
+    {
+      "priority": "immediate",
+      "action": "检查 146.70.79.17 的威胁情报",
+      "rationale": "SYN_SENT 状态的连接尝试可能是恶意软件的 C2 通信",
+      "related_findings": ["NET-002"]
+    },
+    {
+      "priority": "short_term",
+      "action": "审计所有 SSH 会话的操作历史",
+      "rationale": "多个活跃会话需要确认是否为授权操作",
+      "related_findings": ["SYS-001"]
+    },
+    {
+      "priority": "short_term",
+      "action": "检查 screen 会话历史",
+      "rationale": "确认 screen 会话中执行的所有命令",
+      "related_findings": ["PROC-002"]
+    },
+    {
+      "priority": "long_term",
+      "action": "部署网络流量监控",
+      "rationale": "及时发现异常的网络连接和端口转发行为",
+      "related_findings": ["PROC-001", "NET-001", "NET-002"]
+    }
+  ],
+  "ioc_indicators": {
+    "ips": [
+      "108.165.147.57",
+      "146.70.79.17",
+      "10.6.36.3"
+    ],
+    "domains": [],
+    "urls": [],
+    "files": [],
+    "processes": [
+      "socat"
+    ],
+    "hashes": {
+      "md5": [],
+      "sha1": [],
+      "sha256": []
+    }
+  }
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "专业报告编写"
+  short_description: "面向内部、客户和公开发布场景编写审校脱敏完整专业报告"
+  default_prompt: "请使用专业报告编写流程，根据受众、场景和发布渠道完成报告撰写、审校、脱敏与交付。"

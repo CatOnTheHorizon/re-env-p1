@@ -1,0 +1,4 @@
+interface:
+  display_name: "TIP Sample Analysis"
+  short_description: "Retrieve by hash, submit, and analyze protected samples"
+  default_prompt: "Use $tip-sample-analysis to retrieve or submit the requested sample through TIP and preserve verified evidence."

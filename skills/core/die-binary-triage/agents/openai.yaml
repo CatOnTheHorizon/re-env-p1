@@ -1,0 +1,4 @@
+interface:
+  display_name: "DIE Binary Triage"
+  short_description: "Use the fixed DIE CLI before routing binary samples"
+  default_prompt: "Use the fixed DIE CLI to identify the target binary and record its format, architecture, managed-code status, and packer indicators."

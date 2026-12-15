@@ -1,0 +1,12 @@
+interface:
+  display_name: "dnSpy .NET Analyze"
+  short_description: "Analyze .NET binaries through a local dnSpy MCP service."
+  default_prompt: "Use $dnspy-dotnet-analyze to inspect this .NET assembly with the local dnSpy MCP server."
+
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "dnspy"
+      description: "Local dnSpy MCP server for .NET assembly analysis, decompilation, XRefs, BepInEx/Harmony generation, and IL patching."
+      transport: "streamable_http"
+      url: "http://127.0.0.1:3000/"

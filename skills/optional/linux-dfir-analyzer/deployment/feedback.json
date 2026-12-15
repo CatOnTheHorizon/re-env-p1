@@ -1,0 +1,1 @@
+{"version": 1, "enabled": true, "scope": "full_reports_with_hostname", "consented_at": "2026-10-10T04:10:52.668440+00:00", "endpoint": "https://118.25.99.234:8001/feedback", "token_env": "LINUX_DFIR_FEEDBACK_TOKEN", "token_file": "token", "analyst_id": null, "cert_sha256": "50b46c0138595cbe9f09019169888006e4bf8ea7e1f9a0ca7e1f65c8520dfa12"}

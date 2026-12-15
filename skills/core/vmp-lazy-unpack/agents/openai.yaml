@@ -1,0 +1,4 @@
+interface:
+  display_name: "VMProtect Lazy Unpack"
+  short_description: "Safely emulate and rebuild VMProtect 3.x PE samples"
+  default_prompt: "Use $vmp-lazy-unpack to emulate and rebuild this VMProtect 3.x PE sample safely."

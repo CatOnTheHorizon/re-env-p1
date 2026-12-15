@@ -1,0 +1,22 @@
+{
+  "case_root": "./cases",
+  "python": "python",
+  "ghidra_headless": "",
+  "ida_pro": "",
+  "x64dbg": "",
+  "windbg": "",
+  "dnspy": "",
+  "ilspy": "",
+  "vmware": "",
+  "vm_run_script": "",
+  "tools": {
+    "hayabusa": "",
+    "volatility3": "",
+    "tshark": "",
+    "7zip": "",
+    "die": "",
+    "sysinternals": "",
+    "pe_sieve": "",
+    "hollows_hunter": ""
+  }
+}

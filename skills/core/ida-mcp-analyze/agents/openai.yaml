@@ -1,0 +1,4 @@
+interface:
+  display_name: "IDA MCP Analyze"
+  short_description: "Connect to IDA Pro MCP and analyze loaded binaries."
+  default_prompt: "Use IDA MCP to inspect the currently loaded binary and report suspicious behavior."

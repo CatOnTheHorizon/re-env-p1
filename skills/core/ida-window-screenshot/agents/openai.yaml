@@ -1,0 +1,4 @@
+interface:
+  display_name: "IDA Window Screenshot"
+  short_description: "Capture IDA or app windows for reports"
+  default_prompt: "Use $ida-window-screenshot to capture an IDA view and embed it into a Markdown report."

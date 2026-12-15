@@ -1,0 +1,33 @@
+{
+  "name": "windows-common",
+  "files": [
+    "C:\\Users\\Public\\Downloads\\*",
+    "C:\\Windows\\Temp\\*",
+    "C:\\Windows\\System32\\wow64log.dll",
+    "C:\\Windows\\System32\\CodeIntegrity\\CiPolicies\\Active\\*",
+    "C:\\Windows\\*.bat"
+  ],
+  "commands": [
+    {
+      "name": "services_all",
+      "cmd": "sc query type= service state= all > C:\\evidence\\_collect_services.txt 2>&1",
+      "out": "C:\\evidence\\_collect_services.txt"
+    },
+    {
+      "name": "event_7045",
+      "cmd": "wevtutil qe System /q:\"*[System[(EventID=7045)]]\" /f:text /c:20 > C:\\evidence\\_collect_7045.txt 2>&1",
+      "out": "C:\\evidence\\_collect_7045.txt"
+    },
+    {
+      "name": "run_keys_hkcu",
+      "cmd": "reg export \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run\" C:\\evidence\\_collect_run_hkcu.reg /y > C:\\evidence\\_collect_run_hkcu.log 2>&1",
+      "out": "C:\\evidence\\_collect_run_hkcu.reg"
+    },
+    {
+      "name": "run_keys_hklm",
+      "cmd": "reg export \"HKLM\\Software\\Microsoft\\Windows\\CurrentVersion\\Run\" C:\\evidence\\_collect_run_hklm.reg /y > C:\\evidence\\_collect_run_hklm.log 2>&1",
+      "out": "C:\\evidence\\_collect_run_hklm.reg"
+    }
+  ],
+  "skip_ext": [".pml", ".vmem", ".vmdk", ".vmss", ".vmsn"]
+}

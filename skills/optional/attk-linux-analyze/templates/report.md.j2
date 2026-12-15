@@ -1,0 +1,294 @@
+# ATTK 安全分析报告
+
+> **生成时间**: {{ analysis_time }}
+> **工具版本**: ATTK Analyzer v1.0
+
+---
+
+## 📋 基本信息
+
+| 项目 | 值 |
+|------|-----|
+| **主机名** | {{ hostname }} |
+| **IP 地址** | {{ ip_address }} |
+| **操作系统** | {{ os_version }} |
+| **内核版本** | {{ kernel_version }} |
+| **日志收集时间** | {{ collection_time }} |
+| **分析时间** | {{ analysis_time }} |
+
+---
+
+## 🎯 风险评估
+
+| 指标 | 值 |
+|------|-----|
+| **整体风险等级** | {% if risk_level == 'critical' %}🔴 **CRITICAL**{% elif risk_level == 'high' %}🟠 **HIGH**{% elif risk_level == 'medium' %}🟡 **MEDIUM**{% elif risk_level == 'low' %}🟢 **LOW**{% else %}ℹ️ **INFO**{% endif %} |
+| **发现总数** | {{ total_findings }} |
+| **Critical** | {{ findings_by_severity.critical }} |
+| **High** | {{ findings_by_severity.high }} |
+| **Medium** | {{ findings_by_severity.medium }} |
+| **Low** | {{ findings_by_severity.low }} |
+| **Info** | {{ findings_by_severity.info }} |
+
+---
+
+## 📝 执行摘要
+
+{{ executive_summary }}
+
+---
+
+## 🔍 详细发现
+
+{% for module_name, module in modules.items() %}
+
+### {{ module_name | title }} 模块
+
+**状态**: {% if module.status == 'analyzed' %}✅ 已分析{% elif module.status == 'no_data' %}⚠️ 无数据{% else %}❌ 分析出错{% endif %} | **发现数**: {{ module.findings | length }}
+
+{% if module.status == 'no_data' %}
+*⚠️ 该模块无数据*
+
+{% elif module.status == 'error' %}
+*❌ 该模块分析出错*
+
+{% elif module.findings | length == 0 %}
+*✅ 未发现异常*
+
+{% if module.analysis_details %}
+**分析详情**:
+
+| 检查项 | 结果 | 说明 |
+|--------|------|------|
+{% for key, detail in module.analysis_details.items() %}
+| {{ key }} | {% if detail.result == 'normal' %}✅ 正常{% elif detail.result == 'warning' %}⚠️ 注意{% elif detail.result == 'suspicious' %}🔴 可疑{% else %}ℹ️ 信息{% endif %} | {{ detail.description }} |
+{% endfor %}
+{% endif %}
+
+{% else %}
+
+{% if module.analysis_details %}
+**分析详情**:
+
+| 检查项 | 结果 | 说明 |
+|--------|------|------|
+{% for key, detail in module.analysis_details.items() %}
+| {{ key }} | {% if detail.result == 'normal' %}✅ 正常{% elif detail.result == 'warning' %}⚠️ 注意{% elif detail.result == 'suspicious' %}🔴 可疑{% else %}ℹ️ 信息{% endif %} | {{ detail.description }} |
+{% endfor %}
+
+{% endif %}
+
+{% for finding in module.findings %}
+
+#### {{ finding.id }}: {{ finding.title }}
+
+| 属性 | 值 |
+|------|-----|
+| **类型** | {{ finding.type }} |
+| **严重性** | {% if finding.severity == 'critical' %}🔴 Critical{% elif finding.severity == 'high' %}🟠 High{% elif finding.severity == 'medium' %}🟡 Medium{% elif finding.severity == 'low' %}🟢 Low{% else %}ℹ️ Info{% endif %} |
+| **置信度** | {{ finding.confidence }}/10 |
+| **MITRE ATT&CK** | {{ finding.mitre_attack | join(', ') if finding.mitre_attack else 'N/A' }} |
+
+**描述**:
+{{ finding.description }}
+
+{% if finding.evidence %}
+**证据**:
+```
+{% for key, value in finding.evidence.items() %}{{ key }}: {{ value }}
+{% endfor %}
+```
+{% endif %}
+
+{% if finding.recommendation %}
+**建议**: {{ finding.recommendation }}
+{% endif %}
+
+---
+
+{% endfor %}
+{% endif %}
+{% endfor %}
+
+---
+
+## 🔗 关联分析
+
+{% if correlations | length == 0 %}
+*未发现跨模块关联*
+{% else %}
+{% for correlation in correlations %}
+
+### {{ correlation.type }}
+
+{{ correlation.description }}
+
+**关联发现**: {{ correlation.related_findings | join(', ') }}
+
+{% endfor %}
+{% endif %}
+
+---
+
+## 📊 MITRE ATT&CK 映射
+
+{% if mitre_attack_mapping | length == 0 %}
+*未检测到 ATT&CK 技术*
+{% else %}
+
+| 战术 | 技术 | 描述 | 发现 |
+|------|------|------|------|
+{% for item in mitre_attack_mapping %}
+| {{ item.tactic }} | {{ item.technique_id }} | {{ item.technique_name }} | {{ item.findings | join(', ') }} |
+{% endfor %}
+
+{% endif %}
+
+---
+
+## 💡 处置建议
+
+{% if recommendations | length == 0 %}
+*暂无处置建议*
+{% else %}
+
+### 🚨 立即处理
+
+{% for rec in recommendations if rec.priority == 'immediate' %}
+- **{{ rec.action }}**
+  - 原因: {{ rec.rationale }}
+  - 关联: {{ rec.related_findings | join(', ') if rec.related_findings else 'N/A' }}
+{% endfor %}
+
+### ⏰ 短期处理
+
+{% for rec in recommendations if rec.priority == 'short_term' %}
+- **{{ rec.action }}**
+  - 原因: {{ rec.rationale }}
+  - 关联: {{ rec.related_findings | join(', ') if rec.related_findings else 'N/A' }}
+{% endfor %}
+
+### 📅 长期改进
+
+{% for rec in recommendations if rec.priority == 'long_term' %}
+- **{{ rec.action }}**
+  - 原因: {{ rec.rationale }}
+  - 关联: {{ rec.related_findings | join(', ') if rec.related_findings else 'N/A' }}
+{% endfor %}
+
+{% endif %}
+
+---
+
+## 🧬 威胁指标 (IoC)
+
+{% if ioc_indicators %}
+
+### 可疑 IP 地址
+
+{% if ioc_indicators.ips | length > 0 %}
+```
+{% for ip in ioc_indicators.ips %}{{ ip }}
+{% endfor %}
+```
+{% else %}
+*无*
+{% endif %}
+
+### 可疑域名
+
+{% if ioc_indicators.domains | length > 0 %}
+```
+{% for domain in ioc_indicators.domains %}{{ domain }}
+{% endfor %}
+```
+{% else %}
+*无*
+{% endif %}
+
+### 可疑文件路径
+
+{% if ioc_indicators.files | length > 0 %}
+```
+{% for file in ioc_indicators.files %}{{ file }}
+{% endfor %}
+```
+{% else %}
+*无*
+{% endif %}
+
+### 可疑进程
+
+{% if ioc_indicators.processes | length > 0 %}
+```
+{% for proc in ioc_indicators.processes %}{{ proc }}
+{% endfor %}
+```
+{% else %}
+*无*
+{% endif %}
+
+### 文件哈希
+
+{% if ioc_indicators.hashes %}
+
+**MD5**:
+{% if ioc_indicators.hashes.md5 | length > 0 %}
+```
+{% for hash in ioc_indicators.hashes.md5 %}{{ hash }}
+{% endfor %}
+```
+{% else %}
+*无*
+{% endif %}
+
+**SHA1**:
+{% if ioc_indicators.hashes.sha1 | length > 0 %}
+```
+{% for hash in ioc_indicators.hashes.sha1 %}{{ hash }}
+{% endfor %}
+```
+{% else %}
+*无*
+{% endif %}
+
+**SHA256**:
+{% if ioc_indicators.hashes.sha256 | length > 0 %}
+```
+{% for hash in ioc_indicators.hashes.sha256 %}{{ hash }}
+{% endfor %}
+```
+{% else %}
+*无*
+{% endif %}
+
+{% endif %}
+{% else %}
+*无威胁指标*
+{% endif %}
+
+---
+
+## 📜 攻击时间线
+
+{% if attack_timeline | length == 0 %}
+*无法重建攻击时间线*
+{% else %}
+
+| 时间 | 事件 | 发现 |
+|------|------|------|
+{% for event in attack_timeline %}
+| {{ event.time }} | {{ event.event }} | {{ event.finding_id }} |
+{% endfor %}
+
+{% endif %}
+
+---
+
+## ⚠️ 免责声明
+
+本报告由 ATTK Analyzer 自动生成，分析结果仅供参考。建议由专业安全人员进行人工复核确认。
+
+---
+
+*报告生成时间: {{ analysis_time }}*

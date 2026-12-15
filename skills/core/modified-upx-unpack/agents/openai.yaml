@@ -1,0 +1,4 @@
+interface:
+  display_name: "Modified UPX Unpack"
+  short_description: "Analyze and unpack modified UPX-like malware samples"
+  default_prompt: "Use $modified-upx-unpack to triage and unpack this modified UPX-like PE sample safely."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "REA Framework Routing"
+  short_description: "Route REA with IDA, dnSpy, triage, and VM analysis."
+  default_prompt: "Choose the right REA or existing reverse-engineering skill and preserve evidence and isolation boundaries."

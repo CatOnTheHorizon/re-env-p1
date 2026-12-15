@@ -1,0 +1,4 @@
+interface:
+  display_name: "Artifact Placement Audit"
+  short_description: "Audit security artifacts and propose safe archive destinations."
+  default_prompt: "Audit these artifacts and produce a non-destructive placement mapping."

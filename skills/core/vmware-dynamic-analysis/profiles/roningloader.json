@@ -1,0 +1,33 @@
+{
+  "name": "roningloader-fullchain",
+  "files": [
+    "C:\\ProgramData\\Roning\\*",
+    "C:\\ProgramData\\lnk\\*",
+    "C:\\Windows\\System32\\wow64log.dll",
+    "C:\\Windows\\System32\\CodeIntegrity\\CiPolicies\\Active\\*",
+    "C:\\Windows\\akreNRUlKT.bat",
+    "C:\\Windows\\WZYnkzdLmE.bat",
+    "C:\\Users\\Public\\Downloads\\*",
+    "C:\\evidence\\walker_fc\\*",
+    "C:\\evidence\\f_7045.txt",
+    "C:\\evidence\\f_memwalk.txt"
+  ],
+  "commands": [
+    {
+      "name": "services_all",
+      "cmd": "sc query type= service state= all > C:\\evidence\\_collect_services.txt 2>&1",
+      "out": "C:\\evidence\\_collect_services.txt"
+    },
+    {
+      "name": "event_7045",
+      "cmd": "wevtutil qe System /q:\"*[System[(EventID=7045)]]\" /f:text /c:20 > C:\\evidence\\_collect_7045.txt 2>&1",
+      "out": "C:\\evidence\\_collect_7045.txt"
+    },
+    {
+      "name": "svc_shadowprovider",
+      "cmd": "reg export \"HKLM\\SYSTEM\\CurrentControlSet\\Services\\MicrosoftSoftware2ShadowCop4yProvider\" C:\\evidence\\_collect_svc_shadow.reg /y > C:\\evidence\\_collect_svc_shadow.log 2>&1",
+      "out": "C:\\evidence\\_collect_svc_shadow.reg"
+    }
+  ],
+  "skip_ext": [".pml", ".vmem", ".vmdk", ".vmss", ".vmsn"]
+}

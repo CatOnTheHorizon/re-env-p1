@@ -1,0 +1,32 @@
+{
+  "out_dir": "C:/case/screenshots",
+  "start_delay_ms": 8000,
+  "settle_ms": 400,
+  "close_functions": true,
+  "graph_flat": false,
+  "save_db": false,
+  "prep_script": "",
+  "audit": {
+    "mode": "fail",
+    "min_density": 0.25,
+    "max_statements": 40,
+    "min_statements": 5,
+    "require_func_comment": true,
+    "allow_sub_entry": [],
+    "allow_sub_callees": []
+  },
+  "shots": [
+    {
+      "kind": "disasm",
+      "ea": "0x140014495",
+      "focus_ea": "0x140014495",
+      "out": "ida-machine-guid.png"
+    },
+    {
+      "kind": "pseudo",
+      "ea": "0x14000A630",
+      "focus_ea": "0x14000AB24",
+      "out": "ida-bootstrap.png"
+    }
+  ]
+}

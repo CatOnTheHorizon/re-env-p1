@@ -1,0 +1,4 @@
+interface:
+  display_name: "VMware Dynamic Analysis"
+  short_description: "Controlled Windows malware analysis and evidence capture"
+  default_prompt: "Use the isolated Debug VM to perform controlled dynamic analysis and preserve debugger, injection, network, memory, and report evidence."

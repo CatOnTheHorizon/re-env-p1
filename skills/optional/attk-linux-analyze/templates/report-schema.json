@@ -1,0 +1,304 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "attk-report-schema.json",
+  "title": "ATTK Security Analysis Report",
+  "description": "JSON Schema for ATTK Linux log analysis report",
+  "type": "object",
+  "required": ["summary", "modules"],
+  "additionalProperties": false,
+  "properties": {
+    "summary": {
+      "type": "object",
+      "description": "报告摘要信息",
+      "required": ["hostname", "analysis_time", "risk_level", "total_findings"],
+      "properties": {
+        "hostname": {
+          "type": "string",
+          "description": "主机名"
+        },
+        "ip_address": {
+          "type": "string",
+          "description": "IP 地址"
+        },
+        "os_version": {
+          "type": "string",
+          "description": "操作系统版本"
+        },
+        "kernel_version": {
+          "type": "string",
+          "description": "内核版本"
+        },
+        "collection_time": {
+          "type": "string",
+          "description": "ATTK 收集时间"
+        },
+        "analysis_time": {
+          "type": "string",
+          "format": "date-time",
+          "description": "分析时间 (ISO 8601)"
+        },
+        "risk_level": {
+          "type": "string",
+          "enum": ["critical", "high", "medium", "low", "info"],
+          "description": "整体风险等级"
+        },
+        "total_findings": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "发现总数"
+        },
+        "findings_by_severity": {
+          "type": "object",
+          "description": "按严重性分类的发现数量",
+          "properties": {
+            "critical": { "type": "integer", "minimum": 0 },
+            "high": { "type": "integer", "minimum": 0 },
+            "medium": { "type": "integer", "minimum": 0 },
+            "low": { "type": "integer", "minimum": 0 },
+            "info": { "type": "integer", "minimum": 0 }
+          }
+        }
+      }
+    },
+    "executive_summary": {
+      "type": "string",
+      "description": "执行摘要，适合管理层阅读的一段话总结"
+    },
+    "modules": {
+      "type": "object",
+      "description": "各模块分析结果",
+      "required": ["process", "network", "autorun", "system", "filescan", "enum"],
+      "properties": {
+        "process": { "$ref": "#/definitions/module_result" },
+        "network": { "$ref": "#/definitions/module_result" },
+        "autorun": { "$ref": "#/definitions/module_result" },
+        "system": { "$ref": "#/definitions/module_result" },
+        "filescan": { "$ref": "#/definitions/module_result" },
+        "enum": { "$ref": "#/definitions/module_result" }
+      }
+    },
+    "correlations": {
+      "type": "array",
+      "description": "跨模块关联分析",
+      "items": {
+        "type": "object",
+        "required": ["type", "description"],
+        "properties": {
+          "type": {
+            "type": "string",
+            "description": "关联类型，如 process_network, autorun_process"
+          },
+          "description": {
+            "type": "string",
+            "description": "关联分析描述"
+          },
+          "related_findings": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "关联的发现 ID 列表"
+          }
+        }
+      }
+    },
+    "attack_timeline": {
+      "type": "array",
+      "description": "攻击时间线（如果可重建）",
+      "items": {
+        "type": "object",
+        "properties": {
+          "time": {
+            "type": "string",
+            "description": "时间戳或相对时间"
+          },
+          "event": {
+            "type": "string",
+            "description": "事件描述"
+          },
+          "finding_id": {
+            "type": "string",
+            "description": "关联的发现 ID"
+          }
+        }
+      }
+    },
+    "mitre_attack_mapping": {
+      "type": "array",
+      "description": "MITRE ATT&CK 映射",
+      "items": {
+        "type": "object",
+        "properties": {
+          "tactic": {
+            "type": "string",
+            "description": "战术名称，如 Persistence, Command and Control"
+          },
+          "tactic_id": {
+            "type": "string",
+            "description": "战术 ID，如 TA0003"
+          },
+          "technique_id": {
+            "type": "string",
+            "description": "技术 ID，如 T1053.003"
+          },
+          "technique_name": {
+            "type": "string",
+            "description": "技术名称"
+          },
+          "findings": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "关联的发现 ID 列表"
+          }
+        }
+      }
+    },
+    "recommendations": {
+      "type": "array",
+      "description": "处置建议",
+      "items": {
+        "type": "object",
+        "required": ["priority", "action"],
+        "properties": {
+          "priority": {
+            "type": "string",
+            "enum": ["immediate", "short_term", "long_term"],
+            "description": "优先级：立即/短期/长期"
+          },
+          "action": {
+            "type": "string",
+            "description": "具体行动"
+          },
+          "rationale": {
+            "type": "string",
+            "description": "原因"
+          },
+          "related_findings": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "关联的发现 ID"
+          }
+        }
+      }
+    },
+    "ioc_indicators": {
+      "type": "object",
+      "description": "威胁指标 (Indicators of Compromise)",
+      "properties": {
+        "ips": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "可疑 IP 地址列表"
+        },
+        "domains": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "可疑域名列表"
+        },
+        "urls": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "可疑 URL 列表"
+        },
+        "files": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "可疑文件路径列表"
+        },
+        "processes": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "可疑进程名列表"
+        },
+        "hashes": {
+          "type": "object",
+          "properties": {
+            "md5": {
+              "type": "array",
+              "items": { "type": "string" }
+            },
+            "sha1": {
+              "type": "array",
+              "items": { "type": "string" }
+            },
+            "sha256": {
+              "type": "array",
+              "items": { "type": "string" }
+            }
+          }
+        }
+      }
+    }
+  },
+  "definitions": {
+    "module_result": {
+      "type": "object",
+      "required": ["status"],
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": ["analyzed", "no_data", "error"],
+          "description": "模块状态：已分析/无数据/错误"
+        },
+        "stats": {
+          "type": "object",
+          "description": "模块统计信息"
+        },
+        "findings": {
+          "type": "array",
+          "description": "发现列表",
+          "items": { "$ref": "#/definitions/finding" }
+        }
+      }
+    },
+    "finding": {
+      "type": "object",
+      "required": ["id", "type", "severity", "confidence", "title", "description"],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^(PROC|NET|AUTO|SYS|FILE|ENUM)-[0-9]{3}$",
+          "description": "发现 ID，格式如 PROC-001, NET-002"
+        },
+        "type": {
+          "type": "string",
+          "description": "发现类型"
+        },
+        "severity": {
+          "type": "string",
+          "enum": ["critical", "high", "medium", "low", "info"],
+          "description": "严重性"
+        },
+        "confidence": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10,
+          "description": "置信度 (1-10)"
+        },
+        "title": {
+          "type": "string",
+          "description": "简短标题"
+        },
+        "description": {
+          "type": "string",
+          "description": "详细描述"
+        },
+        "evidence": {
+          "type": "object",
+          "description": "证据详情"
+        },
+        "context": {
+          "type": "string",
+          "description": "上下文分析"
+        },
+        "mitre_attack": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "MITRE ATT&CK 技术 ID 列表"
+        },
+        "recommendation": {
+          "type": "string",
+          "description": "处置建议"
+        }
+      }
+    }
+  }
+}
