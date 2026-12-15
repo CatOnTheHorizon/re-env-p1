@@ -60,7 +60,7 @@
 
 - 计划任务位于 `\Microsoft\Windows\<子目录>\` 但 Command 指向非系统目录，尤其应用安装目录（`Google\Chrome\Application`、`Edge\Application`、`ProgramData\Packages`）。
 - 任务/服务名与知名产品高度相似但存在**双空格、单复数、近字形变体**（"Google  Chrome App Help Viewer"）。
-- BootTrigger + UserId S-1-5-18（SYSTEM）+ RunLevel HighestAvailable 组合；MultipleInstancesPolicy=Parallel 造成开机同秒多实例（SR-205197：7 个并行 SYSTEM 实例）。
+- BootTrigger + UserId S-1-5-18（SYSTEM）+ RunLevel HighestAvailable 组合；MultipleInstancesPolicy=Parallel 造成开机同秒多实例（CASE-0000：7 个并行 SYSTEM 实例）。
 - 服务二进制落在应用目录、以 `-r` 类参数自启、服务描述与二进制产品信息不符（"TinyServer Manager Service" vs ProductName "eps"）。
 - 进程/文件版本资源伪装：ProductName 声称 "vulkan runtime"/"NVIDIA helper" 但 Publisher 为空或陌生；Amcache 中同一文件名出现多个假 ProductName 拷贝。
 - 隐藏属性文件与已知恶意组件同目录共存（`.hlp` 冒充帮助文件的窃密记录）。
@@ -73,4 +73,4 @@
 - **同系列不同批次**：组件名、目录结构、版本资源伪装方式、持久化工程、载荷链路一致，但 hash 不同（私有构建逐批重编译）。写"同一工具链的不同编译批次"，附结构对照表。
 - **仅手法相似**：只有持久化或侧载手法重叠。写"手法与 X 家族披露一致"，不下家族结论。
 - 私有构建家族（银狐等）VT 常为 0/76 或无记录：**引擎阴性不是阴性证据**，归因依据写明是"哈希一致"还是"结构同源"。
-- 比对前先查团队既有资产：`~/ai-brain/cases/`、`~/ai-brain/notes/`、`~/.codex/sessions/`（grep 文件名与 hash），历史案件常已还原家族手法与边界。
+- 比对前先查团队既有资产：`历史案件库`、`项目知识库`、`历史会话记录`（grep 文件名与 hash），历史案件常已还原家族手法与边界。

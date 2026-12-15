@@ -105,7 +105,7 @@ python "<SKILL_DIR>/scripts/parse_attk.py" "<ZIP_PATH>" --compact --vt -o "<WORK
 #### 4.7.2 机制争议先核查再落笔（2026-11-10 固化）
 
 - 时间戳伪造/UTC 误读、反 VM、反调试等机制类争议：样本在手先做静态能力核查（API 面/导入表），阴性结论（如全文件无 SetFileTime/NtSetInformationFile）同样是强证据；仅凭日志单侧现象只能生成"假设"，不得直接写入报告。
-- magic number/常量语义（CPUID 特性位、硬编码值）查权威资料或实验验证后才可定性；直觉判断标"待验证"。源自 SR-206178：LockBit cpuid ECX=0xFFFA3203 曾被误判为"反 VM"（实为 RDRAND/RDSEED 特性探测）。
+- magic number/常量语义（CPUID 特性位、硬编码值）查权威资料或实验验证后才可定性；直觉判断标"待验证"。源自 CASE-0000：LockBit cpuid ECX=0xFFFA3203 曾被误判为"反 VM"（实为 RDRAND/RDSEED 特性探测）。
 - 结论置信度按证据阶梯（假设→嫌疑→指向→实锤）标注，候选结论附坐实路径与排除条件，升档需用户确认。
 
 ### Step 5: 生成报告

@@ -466,7 +466,7 @@ def build_reports(root: Path, sample_dir: Optional[Path], logs_dir: Optional[Pat
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Generate sample metadata and engine detection reports.")
-    parser.add_argument("root", help=r"批次工作目录，例如 E:\virus\case\202606\JR0609-SR-191416")
+    parser.add_argument("root", help=r"批次工作目录，例如 cases\202606\JR0609-CASE-0000")
     parser.add_argument("--samples", help="样本目录；不传时自动匹配 zip 同名目录，再回退到 *_finish")
     parser.add_argument("--logs", help="日志目录；不传时自动选择 *logs")
     args = parser.parse_args()

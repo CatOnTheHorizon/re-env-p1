@@ -2,7 +2,7 @@
 """pcap_triage.py — tshark 网络流量体检，输出 markdown 报告片段（报告第 4 章"网络活动"数据源）。
 
 用法: python pcap_triage.py <pcap或pcapng> [--tshark <路径>]
-自动定位 tshark：PATH → C:\\Users\\amst\\tools\\Wireshark\\ → C:\\Program Files\\Wireshark\\
+自动定位 tshark：PATH → C:\\Tools\\Wireshark\\ → C:\\Program Files\\Wireshark\\
 输出：协议统计、TCP/UDP 会话、DNS 查询与解析映射、HTTP/TLS 应用层特征、
 SYN/RST 失活判定、启发式告警（高危 TLD、裸 IP HTTP）、背景流量剔除清单。
 """
@@ -10,7 +10,7 @@ import sys, os, re, shutil, subprocess, argparse
 from collections import Counter, defaultdict
 
 TSHARK_CANDIDATES = [
-    r"C:\Users\amst\tools\Wireshark\tshark.exe",
+    r"C:\Tools\Wireshark\tshark.exe",
     r"C:\Program Files\Wireshark\tshark.exe",
     r"C:\Program Files (x86)\Wireshark\tshark.exe",
 ]

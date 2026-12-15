@@ -12,8 +12,8 @@ Assume the IDA plugin endpoint is `http://localhost:13337/mcp` unless the user g
 Use the bundled helper script when possible:
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File <HOME>\.dsh\skills\ida-mcp-analyze\scripts\Invoke-IdaMcp.ps1 -Tool get_metadata
-powershell -ExecutionPolicy Bypass -File <HOME>\.dsh\skills\ida-mcp-analyze\scripts\Invoke-IdaMcp.ps1 -Tool list_imports -ArgumentsJson '{"offset":0,"count":0}'
+powershell -ExecutionPolicy Bypass -File skills\ida-mcp-analyze\scripts\Invoke-IdaMcp.ps1 -Tool get_metadata
+powershell -ExecutionPolicy Bypass -File skills\ida-mcp-analyze\scripts\Invoke-IdaMcp.ps1 -Tool list_imports -ArgumentsJson '{"offset":0,"count":0}'
 ```
 
 If not using the helper, call JSON-RPC directly:

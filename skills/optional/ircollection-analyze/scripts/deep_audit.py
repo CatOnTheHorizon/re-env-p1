@@ -1,7 +1,7 @@
 """Persistent-threat deep audit for IRCollectorC bundles: structural checks that
 do NOT depend on family signatures or case history.
 
-Motivation (SR-206238 / SR-208499, two missed detections of the same infection
+Motivation (CASE-0000 / CASE-0000, two missed detections of the same infection
 pattern): path-based service filtering ("binary in System32 = fine") and
 name-similarity process browsing ("dllhostex looks like dllhost") both miss
 masquerading malware. This module adds four structural checks:

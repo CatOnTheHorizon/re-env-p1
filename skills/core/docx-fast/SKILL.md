@@ -71,16 +71,16 @@ tagline: JSP 命令执行型 WebShell 的代码、流量与处置建议
 doc_label: 样本分析报告 · SAMPLE ANALYSIS
 classification: 客户专用
 classification_note: 本报告仅供客户内部使用，请勿对外转发。
-author: 亚信智能应急响应中心
+author: 应急响应中心
 header: 客户专用  |  WebShell 事件分析报告
 toc: true
 cover: true
 meta:
-  - 报告编号: SR-208109-AR-20261117
-  - 关联工单: SR-208109
+  - 报告编号: CASE-0000-AR-20261117
+  - 关联工单: CASE-0000
   - 客户名称: 示例客户单位
   - 涉及产品: 云主机安全 DeepSecurity
-  - 编制单位: 亚信智能应急响应中心
+  - 编制单位: 应急响应中心
   - 报告日期: 2026 年 11 月 17 日
 ---
 ```

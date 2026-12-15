@@ -11,7 +11,7 @@ description: "从 ANY.RUN 公开任务流检索/下载新鲜恶意样本（含 M
 tools\anyrun-automation\
 ```
 
-方法论与坑位全集：`~/ai-brain/notes/anyrun-automation.md`（必读）。
+方法论与坑位全集：`项目知识库`（必读）。
 
 ## 快速用法
 

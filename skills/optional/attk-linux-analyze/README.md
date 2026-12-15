@@ -20,16 +20,16 @@
 
 ```bash
 # Windows
-xcopy /E /I skill\attk-linux-analyze C:\Users\%USERNAME%\.dsh\skills\attk-linux-analyze
+xcopy /E /I skill\attk-linux-analyze C:\Users\%USERNAME%\.agents\skills\attk-linux-analyze
 
 # Linux/macOS
-cp -r skill/attk-linux-analyze ~/.dsh/skills/
+cp -r skill/attk-linux-analyze ~/.agents/skills/
 ```
 
 ### 方法 2：克隆（如果从 Git 仓库安装）
 
 ```bash
-cd ~/.dsh/skills/
+cd ~/.agents/skills/
 git clone <repository-url> attk-linux-analyze
 ```
 
@@ -37,7 +37,7 @@ git clone <repository-url> attk-linux-analyze
 
 ```
 目录结构应为：
-~/.dsh/skills/attk-linux-analyze/
+~/.agents/skills/attk-linux-analyze/
 ├── SKILL.md
 ├── README.md
 ├── WORKFLOW.md

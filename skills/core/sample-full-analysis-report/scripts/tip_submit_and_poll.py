@@ -10,7 +10,7 @@
 两种模式都会写 <raw输出目录>/tip-task.json（task_id、压缩包哈希、引擎选项、状态、
 时间戳、结果文件路径），作为幂等键与跨会话续查依据。--submit-only 只写 status=submitted。
 
-已验证事实（详见 ~/ai-brain/decisions/2026-10-28-sample-full-analysis-pipeline.md）：
+已验证事实（详见 项目决策记录）：
 - 上传 multipart 字段：source=ANALYSIS_WEB、password=<压缩密码>、
   engine_options=static,dynamic,ioa,cape,local_cloud,machine、file=<加密zip>
 - task_id = 上传压缩包的 SHA256（64 hex），因此同一压缩包重复提交是幂等的
@@ -23,7 +23,7 @@
 import hashlib, io, json, os, sys, time, uuid, urllib.request, urllib.error
 from datetime import datetime
 
-BASE = "https://analysis.tip.asiainfo-sec.com"
+BASE = "https://tip.example.com"
 OPENER = urllib.request.build_opener(urllib.request.ProxyHandler({}))
 ENGINE_OPTIONS = "static,dynamic,ioa,cape,local_cloud,machine"
 

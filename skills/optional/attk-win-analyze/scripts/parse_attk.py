@@ -890,11 +890,11 @@ def detect_vt_backend():
     return None
 
 def load_vt_key():
-    """Load VT API key from the VT_API_KEY environment variable, then ~/.dsh/.env, then the legacy ~/.claude/.env."""
+    """Load VT API key from the VT_API_KEY environment variable, then ~/.re-env/.env, then the legacy ~/.claude/.env."""
     key = os.environ.get("VT_API_KEY", "").strip()
     if key:
         return key
-    for env_path in (Path.home() / ".dsh" / ".env", Path.home() / ".claude" / ".env"):
+    for env_path in (Path.home() / ".re-env" / ".env", Path.home() / ".claude" / ".env"):
         if not env_path.exists():
             continue
         with open(env_path, encoding="utf-8") as f:

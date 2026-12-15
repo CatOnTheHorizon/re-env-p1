@@ -10,7 +10,7 @@ description: "API-only retrieval of malware samples by MD5/SHA1/SHA256, upload o
 - Use HTTP API calls for upload, task polling, result retrieval, and artifact downloads. Do not use the browser, browser automation, DOM interaction, or a web upload form for any operational TIP action.
 - All TIP requests must connect directly, bypassing system and environment proxies. This is a persistent user preference for uploads, queries, polling, and downloads. With requests, use a Session with `trust_env = False`; with urllib, install `ProxyHandler({})`; with curl, use `--noproxy '*'`. Do not fall back to a proxy or disable TLS certificate verification when direct access fails.
 - The browser may be used only for a user-authorized login/authorization step or to read the official API documentation. After authorization, return to the API client and keep the sample workflow API-only.
-- Sole documented exception: when dynamic-sandbox (CAPE/dynamic-engine) evidence is required for an MD L3 escalation, the authenticated TIP web interface may be used per `md-l3-escalation`, because the API submission path may expose only static-engine analysis. Note in the case record that the web path was used and why; keep every other TIP action API-only.
+- Exception: when dynamic-sandbox (CAPE/dynamic-engine) evidence is required and the API submission path exposes only static-engine analysis, the authenticated TIP web interface may be used. Note in the case record that the web path was used and why; keep every other TIP action API-only.
 
 ## 已有哈希先查再传（2026-12-08 固化）
 
@@ -25,8 +25,8 @@ description: "API-only retrieval of malware samples by MD5/SHA1/SHA256, upload o
 
 - `未收录` **不等于** `未检出`，报告里必须区分。
 - 已收录时还可用 `tip-analysis report-history <hash>` 看历史多次结论（同一哈希不同日期的判定可能不同，版本相关差异本身就是证据）。
-- 需要动态证据时用 `tip-analysis submit-archive --enable-dynamic-engine --enable-sandbox` + `tip_poll.py` 后台托管，**禁止前台 while 轮询**（见 `~/ai-brain/decisions/2026-12-08-tip-async-submit-poll.md`：完成判据曾长期写错字段，每次轮询都耗尽窗口）。
-- 历史教训（SR-210620）：哈希已收录却先现写 multipart 上传脚本，两次 120 秒硬超时；一条 `latest-report` 即可拿到结论。**不要为 TIP 手写 HTTP 客户端**——`~/.codex/tip-analysis.exe` 已覆盖 upload/wait/report/artifact 全链路。
+- 需要动态证据时用 `tip-analysis submit-archive --enable-dynamic-engine --enable-sandbox` + `tip_poll.py` 后台托管，**禁止前台 while 轮询**（后台托管轮询）。
+- 历史教训：哈希已收录却先现写 multipart 上传脚本，两次 120 秒硬超时；一条 `latest-report` 即可拿到结论。**不要为 TIP 手写 HTTP 客户端**——`tip-cli` 已覆盖 upload/wait/report/artifact 全链路。
 
 ## Prepare the upload archive
 
@@ -46,11 +46,11 @@ sample directory, its parent directory, or an existing ZIP. The script implement
 the archive-selection policy and emits a sanitized JSON manifest:
 
 ```powershell
-python <HOME>\.dsh\skills\tip-sample-analysis\scripts\prepare_tip_archive.py `
-  --path E:\virus\case\202607\Dysphoria\batch_20260725_000123_14_of_17 `
-  --case-root E:\virus\case\202607\Dysphoria `
-  --password <archive-password: read the default entry in ~/.codex/memory/credentials.md, or the case-specified one> `
-  --manifest E:\virus\case\202607\Dysphoria\analysis\tip-archive-preparation.json
+python skills\tip-sample-analysis\scripts\prepare_tip_archive.py `
+  --path cases\202607\Dysphoria\batch_20260725_000123_14_of_17 `
+  --case-root cases\202607\Dysphoria `
+  --password <archive-password: read the default entry in config/credentials.md, or the case-specified one> `
+  --manifest cases\202607\Dysphoria\analysis\tip-archive-preparation.json
 ```
 
 The preparation rules are:
@@ -84,20 +84,20 @@ The script must be run again if the source sample set changes. Use the manifest'
 
 - Treat the API key as one credential. The site header `TIP-KEY` and the external-gateway header `X-API-KEY` refer to the same key; they are not two separate keys.
 - Use the currently authenticated site API first when the user has logged in or supplied a valid site key:
-  - Base URL: `https://analysis.tip.asiainfo-sec.com`
+  - Base URL: `https://tip.example.com`
   - Upload: `/api/tip/analysis/upload`
   - Task result: `GET /api/tip/analysis/get/task/result?task_id=<TASK_ID>`
   - Artifact: `/api/tip/analysis/artifact/download`
-- The documented external gateway is `https://api.tip.asiainfo-sec.com:443/ti_analyzer` with `X-API-KEY`. Use it only with the documented route and parameters. A 403 from this gateway while the same key succeeds on the site API means the gateway route or permission context is different; do not conclude that the key itself is invalid.
-- Obtain the key from an environment variable, `~/.codex/memory/credentials.md` (user-authorized persistence), or an explicitly authorized API credential handoff. Never use a browser session as the upload/result transport. Keep the key out of case analysis notes and customer-facing deliverables.
+- The documented external gateway is `https://tip.example.com/ti_analyzer` with `X-API-KEY`. Use it only with the documented route and parameters. A 403 from this gateway while the same key succeeds on the site API means the gateway route or permission context is different; do not conclude that the key itself is invalid.
+- Obtain the key from an environment variable, `config/credentials.md` (user-authorized persistence), or an explicitly authorized API credential handoff. Never use a browser session as the upload/result transport. Keep the key out of case analysis notes and customer-facing deliverables.
 
 ## Sample download by hash
 
 For an authorized work order that contains MD5, SHA1, or SHA256 values but no sample attachment, retrieve the corresponding samples through TIP before local static analysis. Use the bundled script:
 
 ```powershell
-python <HOME>\.dsh\skills\tip-sample-analysis\scripts\download_tip_samples.py `
-  --case-root E:\virus\case\202609\SR-000000 `
+python skills\tip-sample-analysis\scripts\download_tip_samples.py `
+  --case-root cases\202609\CASE-0000 `
   --hash 0123456789abcdef0123456789abcdef
 ```
 
@@ -121,7 +121,7 @@ After a verified download, identify actual file type before opening it in a spec
 1. Accept a local sample path or archive path and a case identifier. Run the preparation script, verify that the selected target is inside the approved case area, and use the returned archive path.
 2. Require a password-protected archive. Use the password supplied by the case or user; do not upload an unprotected archive, raw extracted malware, or a password guessed from unrelated cases.
 3. Confirm the archive hash and enumerate its unique inner-file SHA-256 values before upload. If two source filenames have the same hash, record the alias relationship and avoid unnecessary duplicate submissions.
-4. Send a multipart upload to `/api/tip/analysis/upload` with the archive, archive password, `source=ANALYSIS_WEB`, and the requested engine options. The validated SR-196406 configuration enabled static engines, dynamic engines, IOA, CAPE, local/cloud detection, and MM on `win10x64`, while disabling AI, YARA, and email notification. Re-check current API documentation before adding or renaming form fields.
+4. Send a multipart upload to `/api/tip/analysis/upload` with the archive, archive password, `source=ANALYSIS_WEB`, and the requested engine options. A validated configuration enabled static engines, dynamic engines, IOA, CAPE, local/cloud detection, and MM on `win10x64`, while disabling AI, YARA, and email notification. Re-check current API documentation before adding or renaming form fields.
 5. Require a successful HTTP response and a returned `task_id`. Save a redacted upload record containing timestamp, endpoint, archive name/hash, password-protected status, options, unique inner hashes, counts, and task ID. Do not save the password itself.
 6. On HTTP 403, preserve the status and sanitized error (`api_access_denied` or equivalent), then check the endpoint, header name, key availability, and API permission. Do not fall back to browser upload, retry blindly, or switch credentials without user authorization.
 

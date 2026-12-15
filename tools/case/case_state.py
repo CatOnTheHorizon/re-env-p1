@@ -2,7 +2,7 @@
 """Create and maintain a case handoff pair: state.json (machine) + findings.md (human).
 
 Usage:
-  python case_state.py init   --case-dir <dir> --case-id SR-207704 [--title "..."]
+  python case_state.py init   --case-dir <dir> --case-id CASE-0000 [--title "..."]
   python case_state.py update --case-dir <dir> --phase report --add-next "生成 DOCX"
   python case_state.py prompt --case-dir <dir>
   python case_state.py show   --case-dir <dir>

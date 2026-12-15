@@ -13,12 +13,12 @@ description: IDA Pro 逆向分析。通过 IDAPython 脚本获取反汇编、反
 
 对新样本进行初始化分析，自动生成 i64 数据库并提取所有基础信息：
 
-> 工具目录为 `<HOME>\.dsh\skills\IDA-Skill\tools\`（绝对路径，不依赖当前工作目录）。
+> 工具目录为 `skills\IDA-Skill\tools\`（绝对路径，不依赖当前工作目录）。
 
 示例：
 ```powershell
-python <HOME>\.dsh\skills\IDA-Skill\tools\init_analysis.py target.exe
-python <HOME>\.dsh\skills\IDA-Skill\tools\init_analysis.py target.exe ./result
+python skills\IDA-Skill\tools\init_analysis.py target.exe
+python skills\IDA-Skill\tools\init_analysis.py target.exe ./result
 ```
 
 输出文件：
@@ -87,7 +87,7 @@ IDA 9.2 中通过 MCP、GUI 输入法或系统代码页直接传递中文，可�
 1. **中文只通过 Unicode 转义传输**：将文本编码为 ASCII 字符串，例如 `执行 iptables -F` 传输为 `\u6267\u884c iptables -F`。不要把原始中文直接放入 `append_comments`、`set_comments`、`py_eval` 参数或 GUI 输入框。
 2. **优先使用内置脚本**：使用 `tools/write_unicode_comments.py`。单条写入示例：
    ```powershell
-   python <HOME>\.dsh\skills\IDA-Skill\tools\exec_ida.py target.i64 --tool write_unicode_comments.py --ea 0x401000 --scope pseudocode --text-escaped "\u8fd9\u91cc\u8bfb\u53d6\u914d\u7f6e"
+   python skills\IDA-Skill\tools\exec_ida.py target.i64 --tool write_unicode_comments.py --ea 0x401000 --scope pseudocode --text-escaped "\u8fd9\u91cc\u8bfb\u53d6\u914d\u7f6e"
    ```
    批量写入使用 UTF-8 JSON manifest，`text_escaped` 字段仍使用 `\uXXXX` 转义。
 3. **函数名使用 ASCII 英文**：重命名采用 `decode_c2_config`、`build_upnp_mapping_request` 等可读英文名；不要把中文写入 IDA 标识符。注释中再补充中文解释。
@@ -148,7 +148,7 @@ strings_use_subagent_to_analyse.txt 文件通常包含数千行字符串，直�
 ```powershell
 @'
 原生 Python 文本
-'@ | python <HOME>\.dsh\skills\IDA-Skill\tools\exec_ida.py target.i64 --code-std
+'@ | python skills\IDA-Skill\tools\exec_ida.py target.i64 --code-std
 ```
 案例：
 ```powershell
@@ -156,7 +156,7 @@ strings_use_subagent_to_analyse.txt 文件通常包含数千行字符串，直�
 print("Entry Point:", hex(idc.get_inf_attr(idc.INF_START_EA)))
 for func_ea in idautils.Functions():
     print(hex(func_ea), idc.get_func_name(func_ea))
-'@ | python <HOME>\.dsh\skills\IDA-Skill\tools\exec_ida.py target.i64 --code-std
+'@ | python skills\IDA-Skill\tools\exec_ida.py target.i64 --code-std
 ```
 
 **Here-String 语法规则：**
@@ -170,7 +170,7 @@ for func_ea in idautils.Functions():
 执行脚本文件，适合复杂代码或需要重复使用的脚本。
 
 ```powershell
-python <HOME>\.dsh\skills\IDA-Skill\tools\exec_ida.py target.i64 --file analyze.py
+python skills\IDA-Skill\tools\exec_ida.py target.i64 --file analyze.py
 ```
 
 ## API 快速参考

@@ -11,20 +11,20 @@ do NOT write ad-hoc orchestration scripts. Use the runbook and template:
   isolation → revert baseline → boot → stage → non-blocking detonate → collect →
   stop + revert; progress heartbeat in `detonate_status.json`)
 - Guest credentials: Windows Credential Manager keyring, service
-  `codex-vmware-analysis` — entry `guest-user` stores the **username** (`amst`),
+  `re-env-vmware` — entry `guest-user` stores the **username** (`<guest-user>`),
   entry `<username>` stores the **password**:
-  `keyring.get_password('codex-vmware-analysis','guest-user')`. These are NOT in
-  `~/.codex/memory/credentials.md` (that file holds the other VM, Win10-Sandbox).
+  `keyring.get_password('re-env-vmware','guest-user')`. These are NOT in
+  `config/credentials.md` (that file holds the other VM, Win10-Sandbox).
 - Whatever happens, the session must end with the teardown sequence (stop + revert
-  baseline) — see "关闭序列" in vm-runbook.md. SR-206178 (2026-10-31) lost ~1h to
+  baseline) — see "关闭序列" in vm-runbook.md. CASE-0000 (2026-10-31) lost ~1h to
   credential archaeology, a deadlocked orchestrator, and a VM that was never shut down.
 
 ## Maintained VM
 
-- VMX: `D:\VMwareLab\Analysis-Debug-v2\Analysis-Debug-v2.vmx`
+- VMX: `<VM_DIR>\Analysis-Debug-v2\Analysis-Debug-v2.vmx`
 - x64dbg path (guest): `<HOME>\Desktop\x64dbg_2022_09_04\release\x64\x64dbg.exe` (x64 debuggee) / `release\x32\x32dbg.exe` (x32). The root `release\x64dbg.exe` does NOT exist; the launcher is `release\x96dbg.exe`. Plugin dir: `release\x64\plugins` (has `x64dbg_sync.dp64`); `release\x32\plugins` is empty.
 - Single maintained baseline: `Debug-v2-Base-20261025` (flattened 2026-10-25 from the
-  old 36-snapshot chain; historical snapshot names no longer exist — SR-198109 and
+  old 36-snapshot chain; historical snapshot names no longer exist — CASE-0000 and
   other case evidence lives in `artifacts\sr198109*` and case directories, not in
   snapshots).
 - Ordinary tool updates and repeated runs do NOT create snapshots: run inside a
@@ -120,7 +120,7 @@ Codex agent over the interactive channel; `!`-commands for zero-LLM raw access).
   resolve module+RVA at planning time.
 - **stop_vm confirmation** must be exactly `'STOP VM'`.
 
-## No-debugger unpacking route for 32-bit VMP (validated 2026-10-25, SR-205242)
+## No-debugger unpacking route for 32-bit VMP (validated 2026-10-25, CASE-0000)
 
 The debug-job pipeline only controls x64 debuggees: the custom codex_breakpoint_v1
 gateway plugin is deployed as `x64dbg_sync.dp64` only; `x32\plugins` is empty, so
@@ -171,13 +171,13 @@ session pipeline with live memory forensics instead:
 6. **ret-sync bridge**: Guest bridge at TCP 9235 (host 192.168.35.128) and
    x64dbg ret-sync listener at host 192.168.35.1:9234 are independent from vmrun.
    Bridge can be healthy while vmrun is broken and vice versa.
-7. **Guest credentials**: `codex-vmware-analysis` in Windows Credential Manager
-   (keyring), username `amst`. Full lookup pattern and the complete vmrun-only
+7. **Guest credentials**: `re-env-vmware` in Windows Credential Manager
+   (keyring), username `<guest-user>`. Full lookup pattern and the complete vmrun-only
    startup/teardown SOP live at the TOP of this file and in
    [vm-runbook.md](vm-runbook.md) — entry `guest-user` stores the username, the
    password is stored under the username entry.
 
-## x64dbg breakpoints for Silver Fox NSec toolkit (SR-205197, 2026-10-28)
+## x64dbg breakpoints for Silver Fox NSec toolkit (CASE-0000, 2026-10-28)
 
 For stage-3 (wsmsvc.dll) C2 config extraction:
 1. Load `wsmsvc_loadable.dll` (reconstructed from LZSS output, standard PE, entry=0x91CA8, ImageBase=0x180000000)
@@ -186,4 +186,4 @@ For stage-3 (wsmsvc.dll) C2 config extraction:
 4. Config decrypt function 0x1ECC0 → 0x1EBF0 → 0x1DB60 (ChaCha20)
 5. At breakpoint: key32 = [rcx], nonce = [rdx] (12 bytes, counter included)
 6. Config ciphertext: RVA 0xB6059, 0xA94 bytes (in .data section)
-7. Known prior campaign C2: `18.167.217.149:8080` (SR-199054, 2026-09); current config is per-chain encrypted
+7. Known prior campaign C2: `<c2-ip>:8080` (CASE-0000, 2026-09); current config is per-chain encrypted

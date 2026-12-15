@@ -1,6 +1,6 @@
 ---
 name: sample-engine-report
-description: Use when processing malware sample batch folders that contain a sample directory or zip plus engine scan logs, and the user needs Excel reports for sample metadata, VirusTotal/vtsc detections, missing imported modules, and per-engine detection summaries. Trigger for requests mentioning sample batches, engine detection logs, VT/vtsc report aggregation, 样本基础信息, 样本检出情况, or paths like E:\virus\case\YYYYMM\...
+description: Use when processing malware sample batch folders that contain a sample directory or zip plus engine scan logs, and the user needs Excel reports for sample metadata, VirusTotal/vtsc detections, missing imported modules, and per-engine detection summaries. Trigger for requests mentioning sample batches, engine detection logs, VT/vtsc report aggregation, 样本基础信息, 样本检出情况, or paths like cases\YYYYMM\...
 ---
 
 # Sample Engine Report
@@ -20,7 +20,7 @@ Use the bundled script whenever possible instead of reimplementing the parser.
 2. Run:
 
 ```powershell
-python "$env:USERPROFILE\.dsh\skills\sample-engine-report\scripts\sample_engine_report.py" "<batch_root>"
+python "skills\sample-engine-report\scripts\sample_engine_report.py" "<batch_root>"
 ```
 
 3. Verify the output workbooks with `openpyxl`:
@@ -40,7 +40,7 @@ The script auto-detects:
 Manual overrides:
 
 ```powershell
-python "$env:USERPROFILE\.dsh\skills\sample-engine-report\scripts\sample_engine_report.py" "<batch_root>" --samples "<sample_dir>" --logs "<logs_dir>"
+python "skills\sample-engine-report\scripts\sample_engine_report.py" "<batch_root>" --samples "<sample_dir>" --logs "<logs_dir>"
 ```
 
 ## External Tools

@@ -14,7 +14,7 @@ ad-hoc orchestration from scratch either: run
 [references/vm-runbook.md](references/vm-runbook.md) for the vmrun-only startup and
 teardown SOP (environment fact sheet, keyring credential lookup, mandatory end-of-session
 teardown). Guest credentials are in Windows Credential Manager keyring service
-`codex-vmware-analysis`, NOT in `~/.codex/memory/credentials.md`.
+`re-env-vmware`, NOT in `config/credentials.md`.
 
 For custom guest operations beyond the standard detonate flow, import the reusable
 session module `scripts/guest_session.py` (hang-proof vmrun with file-redirected output,
@@ -104,7 +104,7 @@ still running, so later organization and reporting do not require booting the VM
 
 ```
 python -u scripts/collect_artifacts.py --profile profiles/<case>.json \
-  --dest E:\virus\case\<YYYYMM>\<case>\analysis\artifacts\host_mirror\<run-id>
+  --dest cases\<YYYYMM>\<case>\analysis\artifacts\host_mirror\<run-id>
 ```
 
 - Profiles are declarative JSON under `profiles/`: guest file patterns (expanded with

@@ -2,7 +2,7 @@ param(
   [string]$Pml = 'C:\pml\procmon_run.pml',
   [string]$Pmc = 'C:\pml\procmon_filter.pmc',
   [int]$Index = 0,
-  [string]$Procmon = 'C:\Users\amst\Desktop\SysinternalsSuite\Procmon64.exe',
+  [string]$Procmon = 'C:\SysinternalsSuite\Procmon64.exe',
   [string]$StatusPath = 'C:\evidence\procmon_status.txt',
   [int]$TimeWidth = 190,
   [int]$OpWidth = 160,

@@ -14,7 +14,7 @@ Sigma:
 import sys, os, shutil, argparse
 
 SIGMA_CANDIDATES = [
-    r"C:\Users\amst\AppData\Roaming\Python\Python312\Scripts\sigma.exe",
+    os.path.expandvars(r"%APPDATA%\Python\Python312\Scripts\sigma.exe"),
 ]
 
 def check_yara(args):

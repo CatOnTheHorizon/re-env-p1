@@ -38,4 +38,4 @@ Use this workflow when the user needs the actual server-delivered payload and ex
 
 ## Case-specific reference
 
-For the SR-199054 protocol, the validated request was `POST http://hhwqascxsdr.cc:8080/` with a 2762-byte reconstructed body. The original helper script was not retained with this skill; re-derive the body from the sample's static artifacts. Reuse this reference only after verifying that the source sample hash and embedded endpoint still match; otherwise re-derive the protocol from scratch.
+For the documented example protocol, the validated request was `POST http://<c2-host>:8080/` with a 2762-byte reconstructed body. The original helper script was not retained with this skill; re-derive the body from the sample's static artifacts. Reuse this reference only after verifying that the source sample hash and embedded endpoint still match; otherwise re-derive the protocol from scratch.

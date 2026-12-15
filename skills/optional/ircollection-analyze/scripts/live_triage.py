@@ -50,7 +50,7 @@ BAIT_DIRS = re.compile(
 
 # Vendor/product hints commonly seen on managed Chinese workstations; extend per case.
 KNOWN_APP_MARKERS = re.compile(
-    r"(asiainfo|officescan|aisesm|eworkcrec|weixin|wemeet|tencent|baidu|razer|"
+    r"(officescan|aisesm|eworkcrec|weixin|wemeet|tencent|baidu|razer|"
     r"adobe|autodesk|nvidia|sangfor|steam|yandex|aishu|crbim|leigod|huorong|"
     r"mapgis|cadreader|omap|ircollect|杀毒|微信|腾讯会议)", re.I,
 )

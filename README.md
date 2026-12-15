@@ -65,7 +65,7 @@ python tools\static\static_triage.py <任意 PE 文件路径>
 
 常见运行时：
 
-- ZCode / Codex：复制到 `~/.agents/skills/`
+- ZCode / Codex：复制到 `skills/`
 - 其他支持 `SKILL.md` 约定的运行时：读取技能目录即可
 
 没有 Agent 运行时也可以按 `docs\pipeline.md` 手工执行。

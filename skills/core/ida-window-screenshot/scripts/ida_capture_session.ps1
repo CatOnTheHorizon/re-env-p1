@@ -33,7 +33,7 @@
 
 .EXAMPLE
     powershell -ExecutionPolicy Bypass -File ida_capture_session.ps1 `
-      -Database E:\virus\case\sample.i64 `
+      -Database cases\sample.i64 `
       -Plan C:\case\screenshots\shot_plan.json
 #>
 param(

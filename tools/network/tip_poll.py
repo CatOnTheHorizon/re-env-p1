@@ -20,7 +20,7 @@ import urllib.error
 import urllib.request
 from datetime import datetime
 
-BASE = "https://analysis.tip.asiainfo-sec.com"
+BASE = "https://tip.example.com"
 OPENER = urllib.request.build_opener(urllib.request.ProxyHandler({}))
 
 

@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """vm_detonate.py — Debug-v2 无 MCP（vmrun-only）引爆编排模板。
 
-2026-10-31 SR-206178 复盘后重写，固化以下教训（详见 references/vm-runbook.md）：
+2026-10-31 CASE-0000 复盘后重写，固化以下教训（详见 references/vm-runbook.md）：
   1. stdout 重定向到文件时 Python 块缓冲会让进度日志恒为 0 字节 → 本脚本在入口
      强制 line_buffering，且真正的进度以 <outdir>/detonate_status.json 心跳为准。
   2. subprocess.run 不认自定义 timeout 形参 → vmrun() 显式传 timeout 并处理 TimeoutExpired。
@@ -35,9 +35,9 @@ from datetime import datetime, timezone
 sys.stdout.reconfigure(line_buffering=True, encoding="utf-8", errors="replace")
 
 VMRUN = os.environ.get("VMRUN", r"C:\Program Files (x86)\VMware\VMware Workstation\vmrun.exe")
-VMX = os.environ.get("VMX", r"D:\VMwareLab\Analysis-Debug-v2\Analysis-Debug-v2.vmx")
+VMX = os.environ.get("VMX", r"<VM_DIR>\Analysis-Debug-v2\Analysis-Debug-v2.vmx")
 SNAP = os.environ.get("SNAPSHOT", "Debug-v2-Base-20261025")
-SERVICE = "codex-vmware-analysis"  # keyring 服务名：entry 'guest-user' 存用户名，entry <用户名> 存密码
+SERVICE = "re-env-vmware"  # keyring 服务名：entry 'guest-user' 存用户名，entry <用户名> 存密码
 
 OUTDIR = None
 STATUS = {"ts": None, "step": None, "detail": "", "pid": os.getpid()}

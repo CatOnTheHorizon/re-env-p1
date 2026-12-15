@@ -7,13 +7,13 @@
 
 ```bash
 python -u skills/vmware-dynamic-analysis/scripts/pml_event_index.py \
-  --pml E:/virus/case/202611/RoningLoader-rehunt/analysis/procmon_run.pml \
+  --pml cases/202611/RoningLoader-rehunt/analysis/procmon_run.pml \
   --pid 4968 --path-contains ollama.sys --operation WriteFile
 
 python -u skills/vmware-dynamic-analysis/scripts/procmon_capture.py \
-  --pml-local E:/virus/case/202611/RoningLoader-rehunt/analysis/procmon_run.pml \
+  --pml-local cases/202611/RoningLoader-rehunt/analysis/procmon_run.pml \
   --pid 4968 --index 1828 \
-  --out E:/virus/case/202611/RoningLoader-rehunt/analysis/procmon_ollama_writefile.png \
+  --out cases/202611/RoningLoader-rehunt/analysis/procmon_ollama_writefile.png \
   --ensure-vm
 ```
 

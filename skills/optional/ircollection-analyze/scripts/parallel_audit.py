@@ -13,7 +13,7 @@ Tasks (all concurrent, per-task timeout, failure-isolated):
   live           live_triage summary        (paths/LOLBin/modules)
   tasks          persistence_audit tasks    (scheduled tasks XML)
   vtsc           hash every flagged path → vtsc batch lookup
-  history        grep ai-brain cases for service/dir names found in THIS bundle
+  history        grep 项目知识库 cases for service/dir names found in THIS bundle
                  (family names are derived from evidence, not supplied by the
                   analyst, so the lookup stays generic)
 
@@ -38,7 +38,7 @@ sys.path.insert(0, HERE)
 
 from ir_common import open_new, output_dir  # noqa: E402
 
-AI_BRAIN = os.path.expanduser("~/ai-brain")
+AI_BRAIN = os.path.expanduser("~/项目知识库")
 
 
 def _run(cmd, timeout=180):
@@ -144,7 +144,7 @@ def _camel_tokens(name: str):
 
 
 def task_history(bundle, out):
-    """Derive candidate tokens from THIS bundle's evidence, then scan ai-brain
+    """Derive candidate tokens from THIS bundle's evidence, then scan 项目知识库
     natively (no shell grep: portable across Git Bash / cmd).
 
     Tokens: CamelCase-derived names of non-winsxs ServiceDlls, non-winsxs
@@ -216,7 +216,7 @@ def task_history(bundle, out):
                     tokens.add(d0)
     tokens = {t for t in tokens if len(t) >= 7}
 
-    # native scan: ai-brain cases + notes
+    # native scan: 项目知识库 cases + notes
     hits = []
     roots = [os.path.join(AI_BRAIN, "cases"), os.path.join(AI_BRAIN, "notes")]
     for tok in sorted(tokens):

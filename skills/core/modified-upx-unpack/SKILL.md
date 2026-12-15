@@ -19,12 +19,12 @@ VMProtect 3.x is a separate workflow. Route it to `vmp-lazy-unpack`; this skill'
    - Treat `UPX0` raw size 0 + high-entropy `UPX1`, missing `UPX!`, or failed `upx -d` as modified-UPX indicators.
 3. Run the bundled emulator without a manual OEP first:
    ```powershell
-   python <HOME>\.dsh\skills\modified-upx-unpack\scripts\unpack_modified_upx.py sample.exe -o .\unpack_out
+   python skills\modified-upx-unpack\scripts\unpack_modified_upx.py sample.exe -o .\unpack_out
    ```
    The default auto-stop watches for unpacker writes into the PE image, then stops when execution transfers into a written image page. It also keeps the older cross-section OEP heuristic as a fallback.
 4. If auto-stop misses the OEP or stops too early, rerun with a manual stop:
    ```powershell
-   python <HOME>\.dsh\skills\modified-upx-unpack\scripts\unpack_modified_upx.py sample.exe -o .\unpack_out --stop-rva 0x10B0BC
+   python skills\modified-upx-unpack\scripts\unpack_modified_upx.py sample.exe -o .\unpack_out --stop-rva 0x10B0BC
    ```
 5. Validate the rebuilt file:
    - Check that strings and RTTI/API references are richer than the packed file.

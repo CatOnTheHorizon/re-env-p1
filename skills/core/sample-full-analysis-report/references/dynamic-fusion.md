@@ -2,7 +2,7 @@
 
 ## 通道 A：TIP 云沙箱（主通道）
 
-按 `tip-sample-analysis` 执行（API-only、不走代理、TIP-KEY 头、密码压缩包）。**2026-10-29 实测验证的 API 语义**（详见 ai-brain decisions/2026-10-28 决策更新）：
+按 `tip-sample-analysis` 执行（API-only、不走代理、TIP-KEY 头、密码压缩包）。**2026-10-29 实测验证的 API 语义**（详见 项目知识库 decisions/2026-10-28 决策更新）：
 
 - 上传 multipart 字段：`source=ANALYSIS_WEB`、`password=<压缩密码>`、`engine_options=static,dynamic,ioa,cape,local_cloud,machine`、`file=<加密zip>`；响应回显 config 开关与 inner_files_sha256
 - **task_id = 上传压缩包 SHA256**（不是独立生成的 ID）

@@ -19,7 +19,7 @@ import urllib.request
 import uuid
 
 
-DEFAULT_BASE_URL = "https://analysis.tip.asiainfo-sec.com"
+DEFAULT_BASE_URL = "https://tip.example.com"
 HASH_PATTERN = re.compile(r"(?<![0-9A-Fa-f])(?:[0-9A-Fa-f]{64}|[0-9A-Fa-f]{40}|[0-9A-Fa-f]{32})(?![0-9A-Fa-f])")
 
 

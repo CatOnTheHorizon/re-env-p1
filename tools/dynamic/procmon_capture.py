@@ -18,7 +18,7 @@ Usage:
       --ensure-vm
 
 The index is the 0-based event position in the PID-only filtered view.  Compute it
-with procmon_parser by counting events for that PID in the PML (see ai-brain note
+with procmon_parser by counting events for that PID in the PML (see 项目知识库 note
 RONINGLOADER Round 24).  The script writes the guest status (COUNT/INDEX/WINDOW) and
 auto-crops the screenshot to the Procmon window.
 """

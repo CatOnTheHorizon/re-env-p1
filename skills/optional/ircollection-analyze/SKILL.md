@@ -7,7 +7,7 @@ description: "分析 IRCollectorC（IRCollection-*）Windows应急响应采集�
 
 分析 IRCollectorC 的 Windows 采集产物，回答"采集到了什么、恶意文件如何到达并执行、驻留与影响有多深、上游还缺什么证据"。默认中文报告。
 
-本 skill 由两套实战流程合并而成：Codex 版 `ircollection-analyzer` 的证据分级框架 + SR-205197（银狐 NSec 工具链）实战中验证的快速分诊脚本。两类的差异见 [references/skill-notes.md](references/skill-notes.md)。
+本 skill 由两套实战流程合并而成：Codex 版 `ircollection-analyzer` 的证据分级框架 + CASE-0000（银狐 NSec 工具链）实战中验证的快速分诊脚本。两类的差异见 [references/skill-notes.md](references/skill-notes.md)。
 
 ## 先识别真实包结构
 
@@ -15,7 +15,7 @@ description: "分析 IRCollectorC（IRCollection-*）Windows应急响应采集�
 
 若输入是压缩包，先解压到新工作目录；不运行包内 `Collector/ircollect.exe`。多包按主机分别处理，在汇总时关联；不要把集中告警截图中的全部主机当成当前单包主机。
 
-首次处理某种布局时阅读 [references/bundle-schema.md](references/bundle-schema.md)。**特别注意**：SR-205197 实战中 `Evidence/Standard/` 实际包含 `Metadata/ files.jsonl`（全盘文件元数据，39 万行）与 `WER/`——只看目录名容易漏掉它们，而 Metadata 恰恰是定位落盘载荷簇（如 `vulkan-1.bin`、恶意软件自有日志目录 `C:\NSEC\Debug\Log\`）的关键。
+首次处理某种布局时阅读 [references/bundle-schema.md](references/bundle-schema.md)。**特别注意**：CASE-0000 实战中 `Evidence/Standard/` 实际包含 `Metadata/ files.jsonl`（全盘文件元数据，39 万行）与 `WER/`——只看目录名容易漏掉它们，而 Metadata 恰恰是定位落盘载荷簇（如 `vulkan-1.bin`、恶意软件自有日志目录 `C:\NSEC\Debug\Log\`）的关键。
 
 ## 保全与盘点
 
@@ -45,7 +45,7 @@ python "$skillPath/scripts/inspect_bundle.py" metadata "$metadataPath" --output 
 #    live/tasks : 原有 Live 与计划任务审计
 #    vtsc       : 对结构命中项自动批量查 VT
 #    history    : 从本包证据自动派生 token（CamelCase 服务名、非标准 %windir% 目录），
-#                 原生扫描 ~/ai-brain 找同家族历史案件——不用人工想关键词
+#                 原生扫描 ~/项目知识库 找同家族历史案件——不用人工想关键词
 python "$skillPath/scripts/parallel_audit.py" "$casePath" --output "$outPath/firstpass"
 # 输出 firstpass/report.md（按风险分排序）+ merged.json + 各任务原始文件
 ```
@@ -59,7 +59,7 @@ python "$skillPath/scripts/deep_audit.py" masquerade "$casePath" --output "$outP
 
 三条与家族无关的通用判据（任何采集包都适用）：
 - **签名即出处**：`deep_audit.py signature` 读取采集包 `Live/Signatures.csv`（取证 bat 的 `sig_collect.ps1` 产出）。Valid+Microsoft=系统件；Valid+厂商=产品件（须与其目录/产品声明一致）；NotSigned/HashMismatch/NotTrusted=高优复核，UnknownError 按目录签名的 Win7 系统件复核。签名数据缺失时该检查报 `not_collected`，不得以"无签名数据"推断可信。
-- **组件归属 > 文件路径**：ServiceDll / 系统目录可执行文件，只要文件名不在 winsxs 清单就必须人工定性。恶意样本最爱放 System32（SR-206238、SR-208499 两次漏检同根）。
+- **组件归属 > 文件路径**：ServiceDll / 系统目录可执行文件，只要文件名不在 winsxs 清单就必须人工定性。恶意样本最爱放 System32（CASE-0000、CASE-0000 两次漏检同根）。
 - **名字相似 > 名字本身**：exe 名与系统进程名编辑距离 ≤1（长度≥9 时 ≤2）即列入重点，核对 image_path 与组件归属，不要凭名字扫过进程表。
 
 实战验证的顺序：先 Live 快照与持久化审计拿到"现在有什么在跑、藏在哪里"，再用锚点时间回溯事件日志与 Metadata。以下脚本均为只读、纯标准库（evtx_triage.py 需 `pip install python-evtx`）。
@@ -74,18 +74,18 @@ python "$skillPath/scripts/persistence_audit.py" metadata "$casePath" --output "
 
 # 3) EVTX 全量分诊——首选 Hayabusa（5020 条 Sigma 规则 + 优先级时间线，全核并行；2026-11-17 接入）
 #    4.x 子命令是 dfir-timeline（旧 csv-timeline 已废）；非终端环境必须 --no-wizard；覆盖输出 -C
-E:/hayabusa/hayabusa-4.4.0-win-x64.exe dfir-timeline -d "$casePath/Evidence/Standard/EventLogs/Files/Windows/System32/winevt/Logs" -o "$outPath/events/hayabusa_timeline.csv" -C --no-wizard -q
+tools/hayabusa/hayabusa-4.4.0-win-x64.exe dfir-timeline -d "$casePath/Evidence/Standard/EventLogs/Files/Windows/System32/winevt/Logs" -o "$outPath/events/hayabusa_timeline.csv" -C --no-wizard -q
 #    兜底（Hayabusa 不可用时）：python-evtx，分钟级扫完20MB×3
 python "$skillPath/scripts/evtx_triage.py" all "$casePath/Evidence/Standard/EventLogs/Files/Windows/System32/winevt/Logs" --output "$outPath/events"
 ```
 
 读各输出目录的 `*_summary.json`，再按需读 JSONL 明细。要点：
 
-- `live_triage.py modules` 输出**可疑位置已加载模块及其 SHA1**——这是 SR-205197 抓到 Chrome 目录冒充组件（NSecRpter.exe/TSMgrSvc.exe）的直接手段；`--hash-lookup` 用本机 `vtsc` 查 VT，`0/76` 或 `无记录` 都不是阴性证据。
+- `live_triage.py modules` 输出**可疑位置已加载模块及其 SHA1**——这是 CASE-0000 抓到 Chrome 目录冒充组件（NSecRpter.exe/TSMgrSvc.exe）的直接手段；`--hash-lookup` 用本机 `vtsc` 查 VT，`0/76` 或 `无记录` 都不是阴性证据。
 - `persistence_audit.py tasks` 会**深入 `\Microsoft\Windows\` 子目录**解码全部任务 XML（UTF-16），标记"微软目录+非系统命令""双空格伪装名""BootTrigger+SYSTEM+Parallel"等信号；非微软目录的显眼任务往往只是烟雾弹。
 - `persistence_audit.py metadata` 用已确认的恶意路径做关键词，能在全盘元数据里挖出**同秒创建的载荷簇**（loader + `vulkan-1.bin` + 隐藏 `.hlp` 窃密文件 + 自有日志目录）。
 - `hayabusa_timeline.csv` 按 Level 分层读：critical/high 逐条研判，medium 聚合看 Top 计数，informational 只当关联背景；大 CSV（可到数百 MB）用 `python tools/hayabusa_triage_summary.py <csv> --out <md>` 聚合，不要整读。
-- **一次扫描纪律（2026-11-21 SR-208615 J1121-6 教训）**：一个 evtx 文件只允许一次全量扫描。多 EventID 用 `tools\evtx_fast\evtx_oneshot.ps1`（内部 `FilterHashtable` 一次查询）导出 JSONL，再 `evtx_flatten.py` 展平；已知时间点优先用 `evtx_oneshot.ps1 -StartTime/-EndTime`（1 GiB/1.5 小时窗口实测约 1m45s），需要反复换窗或日志稀疏时才用 `evtx_window.py` 只解析重叠 chunk。禁止逐 EventID 循环 `Get-WinEvent -Path`、禁止 `$all = Get-WinEvent ...` 后 PowerShell 过滤；1 GiB 文件每多扫一遍就是几分钟。后台任务预计 >2 分钟必须分片，轮询用 `TaskOutput(block=false)`。
+- **一次扫描纪律（2026-11-21 CASE-0000 J1121-6 教训）**：一个 evtx 文件只允许一次全量扫描。多 EventID 用 `tools\evtx_fast\evtx_oneshot.ps1`（内部 `FilterHashtable` 一次查询）导出 JSONL，再 `evtx_flatten.py` 展平；已知时间点优先用 `evtx_oneshot.ps1 -StartTime/-EndTime`（1 GiB/1.5 小时窗口实测约 1m45s），需要反复换窗或日志稀疏时才用 `evtx_window.py` 只解析重叠 chunk。禁止逐 EventID 循环 `Get-WinEvent -Path`、禁止 `$all = Get-WinEvent ...` 后 PowerShell 过滤；1 GiB 文件每多扫一遍就是几分钟。后台任务预计 >2 分钟必须分片，轮询用 `TaskOutput(block=false)`。
 
 ## 定向解析与关联
 
@@ -135,7 +135,7 @@ Chromium 查询在工作副本上进行。LNK/JumpList、SRUM、WMI 仓库等按
 
 1. `vtsc` 查 hash（stdin 逐行传 SHA1/SHA256）：输出 `<hash>:<verdict>:[names]`；`unknown`=VT 无记录。
 2. WebSearch 检索文件名 + 特征路径（如 `NSecRpter.exe "Chrome\Application"`），关注 tria.ge/沙箱公开报告；比对**提交样本的 hash 与体积**。
-3. 先查 `~/ai-brain/cases/` 与 `~/.codex/sessions/`（grep 文件名/hash）——团队历史案件往往已有同族样本与还原结论。
+3. 先查 `历史案件库` 与 `历史会话记录`（grep 文件名/hash）——团队历史案件往往已有同族样本与还原结论。
 4. 归因结论区分三档：**同批次**（hash 逐位一致）/ **同系列不同批次**（工具链结构一致、hash 不同）/ **仅手法相似**。写报告时对应使用。
 
 ## 持久化锚点前溯

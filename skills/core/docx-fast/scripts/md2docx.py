@@ -980,7 +980,7 @@ def build(md_path, out_path, meta, body, cover, toc, header_text):
 
     cp = doc.core_properties
     cp.title = meta.get("title", out_path.stem)
-    cp.author = meta.get("author", "亚信智能")
+    cp.author = meta.get("author", "安全团队")
     cp.subject = meta.get("subject", "")
     cp.category = meta.get("classification", "")
     cp.comments = meta.get("comments", "")

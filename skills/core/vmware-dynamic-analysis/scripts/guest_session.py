@@ -4,7 +4,7 @@ RONINGLOADER-rehunt session's 5 environment-level failures).
 Import and use instead of hand-rolling vmrun/subprocess drivers:
 
     import sys
-    sys.path.insert(0, r"C:\\Users\\amst\\.agents\\skills\\vmware-dynamic-analysis\\scripts")
+    sys.path.insert(0, r"skills\\vmware-dynamic-analysis\\scripts")
     from guest_session import GuestSession
     gs = GuestSession()                      # creds from keyring
     gs.ensure_snapshot(gs.SCENE_RONING)      # or gs.BASELINE
@@ -45,8 +45,8 @@ import tempfile
 import time
 
 VMRUN = r"C:\Program Files (x86)\VMware\VMware Workstation\vmrun.exe"
-VMX = r"D:\VMwareLab\Analysis-Debug-v2\Analysis-Debug-v2.vmx"
-SERVICE = "codex-vmware-analysis"
+VMX = r"<VM_DIR>\Analysis-Debug-v2\Analysis-Debug-v2.vmx"
+SERVICE = "re-env-vmware"
 CMD = r"C:\Windows\System32\cmd.exe"
 PS = r"C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe"
 BASELINE = "Debug-v2-Base-20261128-Tools64"          # x64 pe-sieve 0.4.1.1 + dirs + UAC preset (2026-11-28)
